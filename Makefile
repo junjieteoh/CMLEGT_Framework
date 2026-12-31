@@ -1,4 +1,4 @@
-.PHONY: install run-basic run-ml run-collab run-multi run-scenario test clean clean-results
+.PHONY: install run-basic run-ml run-collab list-scenarios run-multi run-scenario test clean clean-results
 
 # Install dependencies
 install:
@@ -16,11 +16,13 @@ run-ml:
 run-collab:
 	python examples/03_collaborative_ml.py
 
-# Run multi-distribution simulation with default parameters
-run-multi:
+# List the available configurations without starting a training run.
+list-scenarios:
 	@echo "Available scenarios in configs directory:"
 	@ls -1 examples/configs/*.json | sed 's/.*\/\(.*\)\.json/\1/'
 	@echo "\nRun with: make run-multi SCENARIO=<scenario_name> [POINTS=20] [EPOCHS=5]"
+
+run-multi: list-scenarios
 	@if [ -z "$(SCENARIO)" ]; then \
 		echo "\nRunning with default scenario: ch5_s1_baseline_config"; \
 		python examples/multi_starting_distribution.py --scenario ch5_s1_baseline_config --points $(or $(POINTS),20) --epochs $(or $(EPOCHS),5); \
@@ -35,7 +37,7 @@ run-scenario:
 
 # Test if import paths are working correctly
 test:
-	python -c "import sys; sys.path.insert(0, '.'); from registry.experiment import ExperimentBuilder; print('Import test successful!')"
+	python -c "from main import run_example; from registry.experiment import ExperimentBuilder; print('Import test successful!')"
 
 # Clean up cache and data files
 clean:
@@ -51,4 +53,4 @@ clean-results:
 		echo "Results directory cleaned."; \
 	else \
 		echo "Results directory does not exist."; \
-	fi 
+	fi

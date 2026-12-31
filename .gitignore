@@ -34,6 +34,12 @@ venv.bak/
 .vscode/
 *.swp
 *.swo
-*~ 
+*~
+.DS_Store
 
-./examples/results/*
+# Outputs from the research examples
+/examples/results/
+/basic_sim_results_*/
+/ml_integration_results_*/
+/collaborative_ml_results_*/
+/egt_simulation.png
