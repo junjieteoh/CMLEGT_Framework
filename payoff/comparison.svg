@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 446" width="760" height="446" role="img" aria-labelledby="title desc">
+<title id="title">Teams choosing full effort after 40 rounds</title>
+<desc id="desc">Doing the bare minimum pays 7 points. When full effort pays 6 points, 3% choose it. When full effort pays 7 points, 49% choose it. When full effort pays 8 points, 96% choose it. All start at 33%. Each bar averages 100 simulations.</desc>
+<rect width="760" height="446" rx="14" fill="#f2f5fa"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" fill="#0c1528">
+<text x="32" y="51" font-weight="700" font-size="36" letter-spacing="-1">Teams choosing full effort</text>
+<text x="32" y="91" font-size="26">100 teams share an AI. Doing the minimum pays 7.</text>
+<path d="M32 115H728" stroke="#b2becc"/>
+<g font-size="24" fill="#445269">
+<text x="32" y="154">Full effort pays</text>
+<text x="728" y="154" text-anchor="end">After 40 rounds</text></g>
+<text x="32" y="209" font-size="33" font-weight="700">6 points</text>
+<text x="32" y="235" font-size="23" fill="#445269">1 less</text>
+<rect x="205" y="193" width="395" height="30" fill="#d8dfeb"/>
+<rect x="205" y="193" width="10.48" height="30" fill="#1249ee"/>
+<text x="728" y="223" font-size="47" text-anchor="end" font-weight="700" letter-spacing="-1" fill="#0b3ece">3%</text>
+<text x="32" y="285" font-size="33" font-weight="700">7 points</text>
+<text x="32" y="311" font-size="23" fill="#445269">Same pay</text>
+<rect x="205" y="269" width="395" height="30" fill="#d8dfeb"/>
+<rect x="205" y="269" width="194.41" height="30" fill="#1249ee"/>
+<text x="728" y="299" font-size="47" text-anchor="end" font-weight="700" letter-spacing="-1" fill="#0b3ece">49%</text>
+<text x="32" y="361" font-size="33" font-weight="700">8 points</text>
+<text x="32" y="387" font-size="23" fill="#445269">1 more</text>
+<rect x="205" y="345" width="395" height="30" fill="#d8dfeb"/>
+<rect x="205" y="345" width="379.30" height="30" fill="#1249ee"/>
+<text x="728" y="375" font-size="47" text-anchor="end" font-weight="700" letter-spacing="-1" fill="#0b3ece">96%</text>
+<text x="32" y="423" font-size="23" fill="#445269">All start at 33%. Each bar averages 100 simulations.</text>
+</g></svg>

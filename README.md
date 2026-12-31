@@ -1,116 +1,72 @@
-# EGT Framework - Collaborative Machine Learning with Evolutionary Game Theory
+# CMLEGT
 
-A framework for studying strategic interactions in collaborative machine learning systems using Evolutionary Game Theory (EGT).
+**If everyone gets to use the same AI, why help train it?**
 
-## Requirements
+Training a model costs time and computing power. For my final year project at the National University of Singapore, I built CMLEGT to test which rewards keep teams contributing.
 
-- **Python 3.11** (required, will not work with Python 3.13+)
-- **NumPy < 2.0** (required, PyTorch is not compatible with NumPy 2.x)
-- PyTorch 2.x
-- Other dependencies listed in requirements.txt
+In **Payoff**, a follow-up experiment, 100 teams can do the full job, do part of it or send a cheap, low-quality update. Each round, choices that earn more points after costs tend to spread.
 
-## Overview
+[![The bare minimum earns 7 points. After 40 rounds, full effort averages 3% when it earns 6 points, 49% when it earns 7 and 96% when it earns 8.](payoff/comparison.svg)](payoff/index.html)
 
-This project provides tools to model, simulate, and analyze the behavior of participants in collaborative machine learning settings such as federated learning. It uses evolutionary game theory to understand how different incentive mechanisms affect participants' strategies over time.
+Doing the bare minimum earns 7 points. Raising the pay for full effort from 7 to 8 nearly doubles its share, **from 49% to 96%**.
 
-## Framework Features
+[Open the demo file](payoff/index.html), choose **Download raw file**, then open it in your browser. Press **Replay** to watch all 40 rounds. It works offline.
 
-- **EGT Simulator**: Core simulation engine for evolutionary game dynamics
-- **Mechanism Design**: Configurable reward, cost, and punishment mechanisms
-- **ML Integration**: Interface with real ML training processes (PyTorch support)
-- **Visualization**: Tools for analyzing and visualizing simulation results
-- **Experiment Builder**: Easy configuration and execution of experiments
+<details>
+<summary>Why does a tie give 49% instead of 33%?</summary>
 
-## Installation
+At the start, 33% choose full effort, 33% choose partial effort and 34% do the bare minimum. Partial effort earns only 3 points. As it fades, the two choices that pay 7 split the group almost evenly on average.
 
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/egt-framework.git
-cd egt-framework
+The tie looks different from run to run. At round 40, the share choosing full effort ranged from 23% to 75% across 100 simulations. Open **Try your own reward** in the demo to see all 100 runs.
 
-# Set up Python environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+</details>
 
-# Install dependencies
-pip install -r requirements.txt
+## The dissertation
+
+*Incentivizing Collaboration in Machine Learning Agents*
+
+Teoh Jun Jie · BComp dissertation, CP4101 · NUS School of Computing · 2024/25
+
+Chapter 5 studies a model that recognises handwritten digits. When all teams received [equal rewards](examples/configs/ch5_s4_free_rider_problem_config.json), teams could save computing time by letting others do the work. [Rewarding useful contributions](examples/configs/ch5_s4_reward_shapley_config.json) encouraged cooperation. Adding [penalties based on past behaviour](examples/configs/ch5_s4_combined_config.json) helped it spread faster in the examples studied. Penalties alone gave inconsistent results.
+
+Payoff uses the same costs in a separate 40-round simulation. It assumes we can identify full effort perfectly and afford the bonus. The percentages measure simulated choices. There is no model training in this experiment.
+
+## Run it yourself
+
+CMLEGT stands for *Collaborative Machine Learning with Evolutionary Game Theory*. The [simulator](simulation/simulator.py) tracks three strategies called honest, withholding and adversarial. The [reward](mechanisms/reward.py), [cost](mechanisms/cost.py) and [penalty](mechanisms/punishment.py) rules determine how much each earns. The [training integration](ml/integration.py) can update those rules with feedback from a model.
+
+<details>
+<summary>Rebuild the demo and README figure with Python 3.11 and NumPy</summary>
+
+```sh
+git clone https://github.com/junjieteoh/CMLEGT_Framework.git
+cd CMLEGT_Framework
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install numpy==1.26.4
+python -m payoff.build
 ```
 
-## Quick Start
+The [experiment](payoff/sweep.py) tests 17 bonuses from 0 to 16, each with the same 100 random seeds. Each team gets 10 points before costs. Full effort costs 15, partial effort costs 7 and the bare minimum costs 3. Only full effort receives the bonus.
 
-```python
-from registry.experiment import ExperimentBuilder
-from core.simulator import EGTSimulator
+The [builder](payoff/build.py) writes `payoff/index.html` and `payoff/comparison.svg`. The demo includes a CSV download with the average probability of each strategy for every bonus and round.
 
-# Create experiment builder
-builder = ExperimentBuilder()
+</details>
 
-# Configure experiment
-experiment_config = {
-    'name': 'Basic EGT Simulation',
-    'num_clients': 100,  
-    'reward_mechanism': 'adaptive',
-    'reward_config': {
-        'initial_pool': 1000.0,  
-        'learning_rate': 0.1,    
-        'accuracy_threshold': 0.7, 
-    },
-    'cost_mechanism': 'computational',
-    'punishment_mechanism': 'adversarial',
-    'initial_distribution': [0.33, 0.33, 0.34],  # [honest, withholding, adversarial]
-}
+<details>
+<summary>Run the original research examples</summary>
 
-# Run simulation
-simulator, integration = builder.create_experiment(experiment_config)
-results = integration.run_simulation(num_epochs=50)
+From the repository root with the virtual environment active, install the [research dependencies](requirements.txt) and run the [basic example](examples/01_basic_egt_simulation.py).
 
-# Access results
-print(f"Final distribution: {simulator.get_current_distribution()}")
-print(f"Converged: {simulator.analyze_convergence()}")
+```sh
+python -m pip install -r requirements.txt
+make run-basic
 ```
 
-## Using the Makefile
+This example runs 50 steps and saves plots in a timestamped directory. For other experiments, see the [PyTorch example](examples/02_simple_ml_integration.py), [scenario files](examples/configs) and [Makefile](Makefile).
 
-The repository includes a Makefile with useful commands:
-
-```bash
-# Install dependencies
-make install
-
-# Run examples
-make run-basic     # Basic EGT simulation
-make run-ml        # ML integration example
-make run-collab    # Collaborative ML example
-
-# Run multi-distribution experiments
-make run-multi
-
-# Run a specific scenario with custom parameters
-make run-scenario SCENARIO=balanced_incentives POINTS=50 EPOCHS=10 PROCS=4
-
-# Clean up temporary files
-make clean
-```
-
-## Directory Structure
-
-```
-egt-framework/
-├── core/             # Core abstractions
-├── mechanisms/       # Mechanism implementations
-├── simulation/       # Simulation engine
-├── ml/               # ML integration
-├── visualization/    # Visualization tools
-├── registry/         # Registry and experiment builder
-├── utils/            # Utilities
-├── examples/         # Example scripts
-│   ├── 01_basic_egt_simulation.py
-│   ├── 02_simple_ml_integration.py
-│   ├── 03_collaborative_ml.py
-│   ├── multi_starting_distribution.py
-│   └── configs/      # Configuration files for different scenarios
-```
+</details>
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details. 
+This project is licensed under the MIT License.

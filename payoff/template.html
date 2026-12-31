@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Who does the work? · CMLEGT / Payoff</title>
+    <meta
+      name="description"
+      content="In a simulation of 100 teams training one AI, a one-point advantage changes who puts in the work. Replay 40 rounds."
+    />
+    <meta name="theme-color" content="#f4f6fa" />
+    <link rel="icon" href="data:," />
+    <style>
+      {{STYLE}}
+    </style>
+    <noscript>
+      <style>
+        .player, #explore { display: none }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M0 1H6V7H0ZM0 9H15V15H0ZM0 17H24V23H0Z" />
+        </svg>
+        <strong>CMLEGT</strong> <span>/</span> Payoff
+      </div>
+      <a href="#research">
+        The study
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2V17M3 10L10 17L17 10" /></svg>
+      </a>
+    </header>
+    <main>
+      <section class="feature" aria-labelledby="title">
+        <div class="intro">
+          <h1 id="title">Who does <br />the work<span>?</span></h1>
+          <p>
+            100 teams train a shared AI. Even teams that barely help get to use it. Each round,
+            better-paying choices tend to spread.
+          </p>
+          <p>Doing the minimum earns <strong>7 points</strong>. What if full effort earns one more?</p>
+        </div>
+        <figure class="comparison" aria-labelledby="comparison-title">
+          <figcaption>
+            <h2 id="comparison-title">Teams choosing full effort</h2>
+            <p>At the start, 33% do the full job, 33% do part and 34% do the minimum.</p>
+          </figcaption>
+          <div class="labels"><span>Full effort pays</span><span id="when">After 40 rounds</span></div>
+          <ul class="bars">
+            {{ROWS}}
+          </ul>
+          <div class="player">
+            <button type="button" id="play" aria-controls="timeline">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8L3 15Z" /></svg>
+              <span>Replay</span>
+            </button>
+            <input
+              type="range"
+              id="timeline"
+              min="0"
+              max="40"
+              step="1"
+              value="40"
+              aria-label="Simulation round"
+            />
+            <label for="timeline">Round <b id="time">40</b> / 40</label>
+            <span id="announcement" role="status" class="sr-only"></span>
+          </div>
+          <p class="note">Each bar shows the average of 100 simulations.</p>
+        </figure>
+        <aside class="tie">
+          <h2>Why 49% when both pay 7?</h2>
+          <p>
+            Partial effort pays just 3 points, so it fades. By round 40, full effort and the bare minimum
+            each account for about half the group on average.
+          </p>
+        </aside>
+      </section>
+      <details id="explore">
+        <summary>Try your own reward</summary>
+        <div class="explorer">
+          <div class="rules">
+            <div class="label">
+              <label for="net">Full effort pays</label><output id="amount" for="net">7 points</output>
+            </div>
+            <div class="scale">
+              <input
+                type="range"
+                min="-5"
+                max="11"
+                step="1"
+                value="7"
+                id="net"
+                aria-describedby="explanation"
+              />
+              <div aria-hidden="true"><span>−5</span><span>3</span><span>11</span></div>
+            </div>
+            <p id="explanation"></p>
+            <table>
+              <caption>
+                Points per round, after computing costs
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Effort</th>
+                  <th scope="col">Base</th>
+                  <th scope="col">Bonus</th>
+                  <th scope="col">Cost</th>
+                  <th scope="col">Net</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Full</th>
+                  <td>10</td>
+                  <td id="extra">12</td>
+                  <td>15</td>
+                  <td id="kept">7</td>
+                </tr>
+                <tr>
+                  <th scope="row">Partial</th>
+                  <td>10</td>
+                  <td>0</td>
+                  <td>7</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <th scope="row">Bare minimum</th>
+                  <td>10</td>
+                  <td>0</td>
+                  <td>3</td>
+                  <td>7</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="traces" aria-labelledby="chart-title">
+            <figcaption>
+              <h3 id="chart-title">Full effort</h3>
+              <div class="reading">
+                <strong id="mean"></strong> <span>at round <span id="round">40</span></span>
+              </div>
+            </figcaption>
+            <div class="plot">
+              <div class="canvas">
+                <div class="levels" aria-hidden="true">
+                  <span><i>100%</i></span
+                  ><span><i>75%</i></span
+                  ><span><i>50%</i></span
+                  ><span><i>25%</i></span
+                  ><span><i>0%</i></span>
+                </div>
+                <canvas id="lines" aria-hidden="true"></canvas>
+                <input
+                  type="range"
+                  min="0"
+                  max="40"
+                  step="1"
+                  value="40"
+                  id="cursor"
+                  aria-label="Inspect round for your reward"
+                />
+                <div class="ticks" aria-hidden="true">
+                  <span>0</span><span>10</span><span>20</span><span>30</span><span>40</span>
+                </div>
+              </div>
+              <div class="legend"><span>100 runs</span><span>Average</span><span>Rounds</span></div>
+            </div>
+            <p class="note">
+              <span id="spread"></span> Drag across the chart or use the arrow keys to inspect a round.
+            </p>
+          </figure>
+        </div>
+        <div class="methods">
+          <p>
+            Each team starts a round with 10 points. Training costs computing time. Full effort costs 12
+            points more than the bare minimum, so a bonus of 12 exactly covers the difference. Move the
+            slider to −5 to remove the bonus entirely.
+          </p>
+          <p>
+            The simulator adjusts the probability of each choice using recent earnings and a little
+            randomness. Each reward uses the same 100 random seeds. The bars show the average probability
+            of full effort, rounded to a whole percent.
+          </p>
+        </div>
+        <button type="button" id="download">Download averages for all 17 rewards (CSV)</button>
+      </details>
+      <article id="research">
+        <h2>From the dissertation</h2>
+        <div>
+          <h3>Incentivizing Collaboration in Machine Learning Agents</h3>
+          <p class="note" id="citation">Teoh Jun Jie · NUS School of Computing · Final year project, 2024/25</p>
+          <p>
+            In Chapter 5, teams trained a model to recognise handwritten digits. Equal rewards encouraged
+            teams to do as little as possible. Rewarding useful contributions brought more teams on board.
+            Penalties alone didn’t consistently keep teams contributing.
+          </p>
+          <p>
+            <strong>Payoff is a follow-up simulation.</strong> It uses the
+            <a
+              href="https://github.com/junjieteoh/CMLEGT_Framework/blob/b959e2b164888325420b8b44683f6cab41948aab/examples/configs/ch5_s4_free_rider_problem_config.json"
+              >original costs</a
+            >
+            and adds a bonus for full effort. It assumes we can identify that effort perfectly and fund
+            the bonus. The percentages track how often simulated teams choose full effort. The demo runs
+            without training an AI.
+          </p>
+          <p>
+            In the code, full effort is called “honest”, partial effort is “withholding” and a cheap,
+            low-quality update is “adversarial”.
+          </p>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <a href="https://github.com/junjieteoh">Jun Jie Teoh</a>
+      <a href="https://github.com/junjieteoh/CMLEGT_Framework">
+        Source code
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" /></svg>
+      </a>
+    </footer>
+    <script type="application/json" id="data">
+      {{DATA}}
+    </script>
+    <script>
+      {{SCRIPT}}
+    </script>
+  </body>
+</html>
